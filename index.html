@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151914">
-<meta name="description" content="千葉工業大学二輪部 — オフロードとオンロード、ふたつの走りを楽しむモーターサイクルクラブ。">
+<meta name="description" content="千葉工業大学二輪部 — オフロードとオンロード、ふたつの走りを楽しむモーターサイクルクラブ。免許なしでも入部OK。見学はInstagramのDMから。">
+<!-- SNSで共有したときのプレビュー（OGP） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="千葉工業大学 二輪部">
+<meta property="og:title" content="千葉工業大学 二輪部 | OFF-ROAD MOTORCYCLE CLUB">
+<meta property="og:description" content="オフロードとオンロード、ふたつの走りを楽しむ二輪部。免許なしでも入部OK。見学はInstagramのDMから。">
+<meta property="og:url" content="https://yusukehiraoka.github.io/nirin-website/">
+<meta property="og:image" content="https://yusukehiraoka.github.io/nirin-website/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ファビコン -->
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <title>千葉工業大学 二輪部 | OFF-ROAD MOTORCYCLE CLUB</title>
 <!-- Anime.js モーション：動きを減らす設定でなければ、描画前に .motion を付けて初期状態のちらつきを防ぐ -->
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
@@ -22,7 +37,7 @@
   --tile-2:#292f27;      /* panel2 (既存) */
   --ink:#f2f0e7;
   --muted:#a5aa9e;
-  --faint:#6f766b;
+  --faint:#8b9286;          /* 4.5:1 以上を確保 */
   --line:rgba(242,240,231,.12);
   --orange:#ff6335;
   --yellow:#d9ff45;
@@ -98,7 +113,7 @@ button{cursor:pointer}
 @keyframes load{to{opacity:1;transform:none}}
 
 /* scroll-driven expanding photo — the one signature moment */
-.stage{position:relative;height:210vh;margin-top:clamp(44px,7vh,70px)}
+.stage{position:relative;height:160vh;margin-top:clamp(44px,7vh,70px)}
 .stage-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .frame{position:absolute;inset:0;--p:0;clip-path:inset(calc((1 - var(--p)) * 9vh) calc((1 - var(--p)) * 7vw) calc((1 - var(--p)) * 12vh) round calc((1 - var(--p)) * 30px));will-change:clip-path;background:#252b23}
 .frame-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(calc(1.12 - var(--p) * .12));transition:opacity 1.4s ease}
@@ -334,7 +349,7 @@ section{position:relative}
 footer{background:#10130f;color:var(--faint);font-size:.78rem;padding:34px 0 40px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 30px;border-top:1px solid var(--line);padding-top:22px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-.foot nav a{color:var(--muted)}
+.foot nav a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
 .foot nav a:hover{color:var(--ink);text-decoration:underline}
 
 /* ---------- lightbox ---------- */
@@ -383,7 +398,7 @@ footer{background:#10130f;color:var(--faint);font-size:.78rem;padding:34px 0 40p
   .bento{grid-template-columns:1fr}
   .t-a,.t-b,.t-c,.t-d,.t-e{grid-column:span 1;min-height:340px}
   .t-a{min-height:440px}
-  .stage{height:180vh}
+  .stage{height:140vh}
   .world{padding:44px 22px 0;min-height:520px}
   .world figure{margin-left:-22px;margin-right:-22px}
   .canoff-stats{grid-template-columns:1fr;gap:22px}
@@ -398,6 +413,42 @@ footer{background:#10130f;color:var(--faint);font-size:.78rem;padding:34px 0 40p
   .lb-nav:active{transform:scale(.94)}
 }
 body.lock{overflow:hidden}
+
+/* ================= はじめての人へ（入部・見学ガイド） ================= */
+.guide{background:var(--bg-2)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.key{background:var(--orange);color:#151914;border-radius:var(--r-lg);padding:28px 26px}
+.key b{display:block;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.key p{margin:10px 0 0;font-size:.95rem;line-height:1.7;color:rgba(21,25,20,.86)}
+.key:nth-child(2){background:var(--ink)}
+.key:nth-child(3){background:var(--tile);color:var(--ink)}
+.key:nth-child(3) p{color:var(--muted)}
+.guide-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.faq,.visit{background:var(--tile);border-radius:var(--r-xl);padding:clamp(26px,3.6vw,42px)}
+.faq .h3,.visit .h3{margin-bottom:10px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-of-type{margin-top:12px}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 0;font-weight:600;font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease-out)}
+.faq details[open] summary:after{transform:rotate(-135deg) translate(-2px,-1px)}
+.faq details p{margin:0 0 18px;color:var(--muted);line-height:1.85;font-size:.97rem;max-width:40em}
+.visit-lede{margin:0 0 6px;color:var(--muted)}
+.ways{list-style:none;margin:0;padding:0}
+.ways li{padding:16px 0;border-top:1px solid var(--line)}
+.ways li:first-child{border-top:0}
+.ways b{display:block;font-size:1.05rem}
+.ways span{display:block;color:var(--muted);font-size:.92rem;line-height:1.7;margin-top:4px}
+.visit .btn{width:100%;margin-top:18px}
+@media (max-width:834px){.keys,.guide-grid{grid-template-columns:1fr}.keys{gap:12px}}
+
+/* マシン一覧はコンパクトに */
+.machines{gap:12px}
+.machine{min-height:0;padding:18px 20px;display:block}
+.machine .cls{display:block;font-size:.82rem}
+.machine .maker{margin-top:10px}
+.machine h3{margin:0}
+@media (max-width:560px){.machines{grid-template-columns:repeat(2,1fr)}.machine{padding:16px}.machine h3{font-size:1.15rem}}
 
 /* ================= Anime.js motion layer（js/motion.js） ================= */
 /* 装飾図形 */
@@ -469,11 +520,10 @@ body.lock{overflow:hidden}
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="メニューを開く"><i></i><i></i></button>
     <nav class="nav-links" id="navLinks" aria-label="ページ内メニュー">
       <a href="#about">二輪部について</a>
+      <a href="#guide">はじめての人へ</a>
       <a href="#field">オフロード</a>
       <a href="#onroad">オンロード</a>
       <a href="#gallery">写真</a>
-      <a href="#finder">スタイル診断</a>
-      <a href="#contact">入部・見学</a>
       <a class="pill" href="https://www.instagram.com/chibatech_citmcc/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </nav>
   </div>
@@ -484,14 +534,10 @@ body.lock{overflow:hidden}
 <section id="top">
   <!-- 装飾図形（Anime.js：浮遊・回転・マウス追従） -->
   <div class="deco deco-hero" aria-hidden="true">
-    <div class="hero-glow"><div class="hero-glow-core"></div></div>
     <span class="shape" style="--x:6%;--y:20%;--s:clamp(110px,14vw,200px);--o:.55" data-depth="1.4"><span class="shape-i"><svg class="spin" data-spin="48000" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" vector-effect="non-scaling-stroke"/></svg></span></span>
     <span class="shape" style="--x:20%;--y:13%;--s:18px;--o:.8" data-depth="2.2"><span class="shape-i"><svg class="turn" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span>
     <span class="shape wide-only" style="--x:84%;--y:24%;--s:14px;--o:.9" data-depth="2.6"><span class="shape-i"><span class="dot"></span></span></span>
     <span class="shape" style="--x:89%;--y:50%;--s:24px;--c:var(--muted);--o:.7" data-depth="1.8"><span class="shape-i"><svg class="turn" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
-    <span class="shape wide-only" style="--x:13%;--y:60%;--s:54px;--c:var(--yellow);--o:.35" data-depth="1.1"><span class="shape-i"><svg class="spin" data-spin="26000" data-dir="-1" viewBox="0 0 100 90"><path d="M50 4 96 86H4Z" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span>
-    <span class="shape wide-only" style="--x:76%;--y:66%;--s:72px;--c:var(--muted);--o:.4" data-depth=".8"><span class="shape-i"><svg class="spin" data-spin="30000" data-dir="-1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="14 8" vector-effect="non-scaling-stroke"/></svg></span></span>
-    <span class="shape wide-only" style="--x:92%;--y:12%;--s:40px;--c:var(--muted);--o:.5" data-depth="1.6"><span class="shape-i"><svg viewBox="0 0 30 30"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/><circle cx="27" cy="3" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/><circle cx="27" cy="15" r="1.6"/><circle cx="3" cy="27" r="1.6"/><circle cx="15" cy="27" r="1.6"/><circle cx="27" cy="27" r="1.6"/></g></svg></span></span>
   </div>
   <div class="hero wrap hero-load">
     <span class="kicker">CHIBA INSTITUTE OF TECHNOLOGY</span>
@@ -499,7 +545,7 @@ body.lock{overflow:hidden}
     <p class="hero-sub">ひとつの部活、ふたつの走り。</p>
     <p class="hero-copy">土を蹴り、アスファルトを攻める。</p>
     <div class="hero-ctas">
-      <a class="btn" href="#contact">見学について</a>
+      <a class="btn" href="#guide">見学について</a>
       <a class="more" href="#about">二輪部を知る</a>
     </div>
   </div>
@@ -524,11 +570,6 @@ body.lock{overflow:hidden}
 
 <!-- ============ ABOUT ============ -->
 <section class="sec" id="about">
-  <div class="deco" aria-hidden="true">
-    <span class="shape" style="--x:84%;--y:8%;--s:clamp(90px,11vw,150px);--o:.35" data-speed="1.2"><span class="shape-i"><svg class="spin" data-spin="60000" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" vector-effect="non-scaling-stroke"/></svg></span></span>
-    <span class="shape" style="--x:93%;--y:46%;--s:20px;--c:var(--muted);--o:.6" data-speed=".6"><span class="shape-i"><svg class="turn" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
-    <span class="shape wide-only" style="--x:3%;--y:72%;--s:12px;--o:.8" data-speed="1.6"><span class="shape-i"><span class="dot"></span></span></span>
-  </div>
   <div class="wrap">
     <h2 class="statement reveal">道がないなら、<br><span class="accent">走り方から切り拓く。</span></h2>
     <div class="about-body reveal">
@@ -537,8 +578,45 @@ body.lock{overflow:hidden}
     </div>
     <div class="facts">
       <div class="fact reveal"><b>月1回</b><span>毎月第1木曜日 18:00〜19:00 に部会。日程の共有と参加希望の集計を行います。</span></div>
+      <div class="fact reveal"><b>月数回</b><span>オフロードの練習走行。走る場所は毎回変わり、日程は部会で共有します。</span></div>
       <div class="fact reveal"><b>全<span data-count="5">5</span>戦<small>/年</small></b><span>東日本のキャンパスオフロードミーティング（キャンオフ）に参加。</span></div>
-      <div class="fact reveal"><b><span data-count="2">2</span>つ</b><span>オフロードとオンロード。同じ部の中に、ふたつの走りがあります。</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ はじめての人へ（入部・見学） ============ -->
+<section class="sec guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">入部・見学</span>
+      <h2 class="h2">はじめての人へ。</h2>
+      <p class="lede">免許やバイクがなくても始められます。<strong>入部前によく聞かれることをまとめました。</strong></p>
+    </div>
+    <div class="keys">
+      <div class="key reveal"><b>免許なしでOK</b><p>二輪免許がなくても入部・走行できます。</p></div>
+      <div class="key reveal"><b>バイクは借りられる</b><p>部のバイクがあり、先輩に借りられることもあります（要相談）。</p></div>
+      <div class="key reveal"><b>部費は月2,000円</b><p>キャンオフへの交通費やガソリン代に使われ、参加するほど還元されます。</p></div>
+    </div>
+    <div class="guide-grid">
+      <div class="faq reveal">
+        <h3 class="h3">よくある質問</h3>
+        <details><summary>どれくらいの頻度で活動していますか？</summary><p>毎月第1木曜日 18:00〜19:00 に部会があります。オフロードの練習走行は月に数回（場所は毎回変わります）、オンロードの走行会は不定期です。日程はどれも部会で共有し、参加希望を集計します。</p></details>
+        <details><summary>ヘルメットやブーツなどの装備は必要ですか？</summary><p>数は少ないですが、部の装備を借りられます。自分の装備があれば貸し借りを調整しなくていいので楽です。</p></details>
+        <details><summary>初心者でも大会に出られますか？</summary><p>キャンオフは誰でもエントリーでき、入部してすぐの大会から参加できます。</p></details>
+        <details><summary>部会には毎回出る必要がありますか？</summary><p>原則として、部員は毎回出席です。部費の支払いも部会で行うので、毎月第1木曜日の18:00〜19:00は空けておいてください。</p></details>
+        <details><summary>部費は何に使われますか？</summary><p>月2,000円の部費は、キャンオフに行くための交通費やバイクのガソリン代に充てられます。活動に参加するほど還元される仕組みです。</p></details>
+      </div>
+      <div class="visit reveal">
+        <h3 class="h3">見学の方法</h3>
+        <p class="visit-lede">都合のいい方法で、気軽にどうぞ。</p>
+        <ul class="ways">
+          <li><b>InstagramのDMで連絡</b><span>@chibatech_citmcc にDMをもらえれば、見学の日程を調整します。</span></li>
+          <li><b>部会に来る</b><span>毎月第1木曜日 18:00〜19:00。場所はInstagramのDMで確認してください。</span></li>
+          <li><b>新歓期間に来る</b><span>新歓期間中は見学の案内をしています。</span></li>
+        </ul>
+        <a class="btn" href="https://www.instagram.com/chibatech_citmcc/" target="_blank" rel="noopener noreferrer">InstagramでDMする</a>
+      </div>
     </div>
   </div>
 </section>
@@ -547,8 +625,8 @@ body.lock{overflow:hidden}
 <section class="sec" id="worlds" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <h2 class="h2">ONE CLUB.<br>TWO RIDES.</h2>
-      <p class="lede">同じ二輪部の中にある、ふたつの走り。それぞれの世界へ。</p>
+      <h2 class="h2">ひとつの部に、<br>ふたつの走り。</h2>
+      <p class="lede">土の上を走るオフロードと、サーキットを走るオンロード。それぞれの世界へ。</p>
     </div>
     <div class="worlds">
       <a class="world off reveal" href="#field">
@@ -576,47 +654,27 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">オフロード</span>
-      <h2 class="h2">CHOOSE YOUR<br>TERRAIN.</h2>
-      <p class="lede">山道、ガレ場、泥。<strong>路面が変われば、走り方も変わる。</strong>走ってみたいフィールドで絞り込めます。</p>
-    </div>
-
-    <div class="controls">
-      <div class="seg" role="group" aria-label="走行ステージで絞り込む" id="terrainSeg">
-        <button type="button" data-v="all" aria-pressed="true">すべて</button>
-        <button type="button" data-v="mountain" aria-pressed="false">山道・林道</button>
-        <button type="button" data-v="rock" aria-pressed="false">河川敷・ガレ場</button>
-        <button type="button" data-v="mud" aria-pressed="false">マッド・泥</button>
-      </div>
-      <label class="select"><span class="sr-only">マシン種別</span>
-        <select id="machineFilter">
-          <option value="all">すべてのマシン種別</option>
-          <option value="250">250cc</option><option value="125">125cc</option><option value="100">100cc</option><option value="230">230ccクラス</option>
-          <option value="2stroke">2ストローク</option><option value="4stroke">4ストローク</option>
-        </select>
-      </label>
-      <span class="count" id="fieldCount" aria-live="polite">3件のフィールド</span>
-      <button class="chip-btn" id="filterReset" type="button" disabled>条件をリセット</button>
-      <div class="active-filters" id="activeFilters"></div>
+      <h2 class="h2">山、岩、泥を走る。</h2>
+      <p class="lede">路面が変われば、走り方も変わる。<strong>練習走行は月に数回。走る場所は毎回変わり、日程は部会で共有します。</strong></p>
     </div>
 
     <div class="cards" id="cards">
-      <article class="card" data-terrain="mountain" data-machine="250,125,100,230,2stroke,4stroke">
+      <article class="card" data-terrain="mountain">
         <!-- PHOTO: 林間・山道の走行写真 -->
         <div class="card-img"><img src="images/field-mountain.jpg" alt="林間コースを走行する部員" loading="lazy" onerror="this.remove()"><span class="ph">写真を準備中</span></div>
-        <div class="card-body"><span class="tag">山道・林道</span><h3 class="h3">FOREST / HILL CLIMB</h3><p>木々の間を抜け、斜面を読みながら登る。ライン取りとリズムが試される山道。</p></div>
+        <div class="card-body"><h3 class="h3">山道・林道</h3><p>木々の間を抜け、斜面を読みながら登る。ライン取りとリズムが試される山道。</p></div>
       </article>
-      <article class="card" data-terrain="rock" data-machine="250,125,100,230,2stroke,4stroke">
+      <article class="card" data-terrain="rock">
         <!-- PHOTO: 河川敷・ガレ場の走行写真 -->
         <div class="card-img"><img src="images/field-rock.jpg" alt="河川敷のオフロード走行写真" loading="lazy" onerror="this.remove()"><span class="ph">写真を準備中</span></div>
-        <div class="card-body"><span class="tag">河川敷・ガレ場</span><h3 class="h3">ROCKY RIVERBED</h3><p>大小の岩が転がるガレ場。足場とトラクションを見極め、丁寧に前へ進む。</p></div>
+        <div class="card-body"><h3 class="h3">河川敷・ガレ場</h3><p>大小の岩が転がるガレ場。足場とトラクションを見極め、丁寧に前へ進む。</p></div>
       </article>
-      <article class="card" data-terrain="mud" data-machine="250,125,100,230,2stroke,4stroke">
+      <article class="card" data-terrain="mud">
         <!-- PHOTO: マッド路面の走行写真 -->
         <div class="card-img"><img src="images/field-mud-splash.jpg" alt="泥水をはね上げながら進むオレンジのバイク" loading="lazy" onerror="this.remove()" style="object-position:center 55%"><span class="ph">写真を準備中</span></div>
-        <div class="card-body"><span class="tag">マッド・泥</span><h3 class="h3">MUD &amp; SLIDE</h3><p>滑りやすい路面と向き合う。アクセルワークと体重移動でマシンをコントロール。</p></div>
+        <div class="card-body"><h3 class="h3">マッド・泥</h3><p>滑りやすい路面と向き合う。アクセルワークと体重移動でマシンをコントロール。</p></div>
       </article>
     </div>
-    <p class="small filter-note">※ 絞り込みは写真の表示分類です。特定の車両が各フィールドに適していることを示すものではありません。</p>
   </div>
 </section>
 
@@ -624,19 +682,19 @@ body.lock{overflow:hidden}
 <section class="sec offroad" id="machines" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">マシンラインアップ</span>
-      <h2 class="h2">BUILT FOR<br>THE DIRT.</h2>
-      <p class="lede">部員が乗っている車両。排気量・エンジン形式は、部から共有された情報をもとに掲載しています。</p>
+      <span class="kicker">マシン</span>
+      <h2 class="h2">部員のマシン。</h2>
+      <p class="lede">部員が乗っている車両です。</p>
     </div>
     <div class="machines">
-      <article class="machine reveal"><span class="cls">250cc · 4ストローク</span><div><span class="maker">KTM</span><h3>EXC-F</h3></div></article>
-      <article class="machine reveal"><span class="cls">250cc · 4ストローク</span><div><span class="maker">YAMAHA</span><h3>YZ250F</h3></div></article>
-      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><div><span class="maker">KAWASAKI</span><h3>KX125</h3></div></article>
-      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><div><span class="maker">YAMAHA</span><h3>YZ125</h3></div></article>
-      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><div><span class="maker">HONDA</span><h3>CR125</h3></div></article>
-      <article class="machine reveal"><span class="cls">125cc · 4ストローク</span><div><span class="maker">YAMAHA</span><h3>TTR125</h3></div></article>
-      <article class="machine reveal"><span class="cls">100cc</span><div><span class="maker">HONDA</span><h3>XR100</h3></div></article>
-      <article class="machine reveal"><span class="cls">230ccクラス · 4ストローク</span><div><span class="maker">KAWASAKI</span><h3>KLX230 S</h3></div></article>
+      <article class="machine reveal"><span class="cls">250cc · 4ストローク</span><span class="maker">KTM</span><h3>EXC-F</h3></article>
+      <article class="machine reveal"><span class="cls">250cc · 4ストローク</span><span class="maker">YAMAHA</span><h3>YZ250F</h3></article>
+      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><span class="maker">KAWASAKI</span><h3>KX125</h3></article>
+      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><span class="maker">YAMAHA</span><h3>YZ125</h3></article>
+      <article class="machine reveal"><span class="cls">125cc · 2ストローク</span><span class="maker">HONDA</span><h3>CR125</h3></article>
+      <article class="machine reveal"><span class="cls">125cc · 4ストローク</span><span class="maker">YAMAHA</span><h3>TTR125</h3></article>
+      <article class="machine reveal"><span class="cls">100cc</span><span class="maker">HONDA</span><h3>XR100</h3></article>
+      <article class="machine reveal"><span class="cls">230ccクラス · 4ストローク</span><span class="maker">KAWASAKI</span><h3>KLX230 S</h3></article>
     </div>
   </div>
 </section>
@@ -646,8 +704,8 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">大会</span>
-      <h2 class="h2">CAMPUS<br>OFF-ROAD MEETING.</h2>
-      <p class="lede">二輪部は<strong>「キャンパスオフロードミーティング」</strong>、通称キャンオフに参加しています。</p>
+      <h2 class="h2">大会「キャンオフ」。</h2>
+      <p class="lede">二輪部は「キャンパスオフロードミーティング」、通称キャンオフに参加しています。<strong>誰でもエントリーでき、入部してすぐの大会から出られます。</strong></p>
     </div>
     <div class="canoff">
       <div class="canoff-main reveal">
@@ -682,8 +740,8 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">クラブライフ</span>
-      <h2 class="h2">RIDE. PREPARE.<br>REPEAT.</h2>
-      <p class="lede">走る、整える、仲間と学ぶ。<strong>走行前後の準備やコミュニケーションが、次の挑戦につながる。</strong></p>
+      <h2 class="h2">走る、整える、<br>仲間と学ぶ。</h2>
+      <p class="lede">走行前後の準備やコミュニケーションが、次の挑戦につながる。</p>
     </div>
     <div class="bento">
       <!-- PHOTO: 活動メイン -->
@@ -704,9 +762,9 @@ body.lock{overflow:hidden}
 <section class="sec gallery" id="gallery">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">オフロード フォトアーカイブ</span>
-      <h2 class="h2">DIRT IS<br>THE PROOF.</h2>
-      <p class="lede">活動の一瞬を切り取る。写真をタップすると大きく表示します。</p>
+      <span class="kicker">写真</span>
+      <h2 class="h2">活動の記録。</h2>
+      <p class="lede">練習走行や大会、仲間との時間。写真をタップすると大きく表示します。</p>
     </div>
   </div>
   <div class="g-track" id="gTrack" tabindex="0" aria-label="オフロードの写真ギャラリー（左右にスクロール）">
@@ -759,7 +817,7 @@ body.lock{overflow:hidden}
     <div class="sec-head reveal">
       <span class="kicker">オンロード</span>
       <h2 class="h2">FIND THE<br><span class="accent">APEX.</span></h2>
-      <p class="lede">速度の先に、次の限界。<strong>サーキットで磨くライン取り、集中力、コーナリング。</strong></p>
+      <p class="lede">サーキットで磨くライン取り、集中力、コーナリング。<strong>走行会は不定期で、日程は部会で決めます。</strong></p>
     </div>
     <div class="onroad-feature reveal">
       <!-- PHOTO: オンロードのスライドショー（10枚） -->
@@ -819,92 +877,13 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- ============ RIDE STYLE FINDER ============ -->
-<section class="sec" id="finder">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">ライドスタイル診断</span>
-      <h2 class="h2">FIND YOUR<br>RIDE STYLE.</h2>
-      <p class="lede">走ってみたい地形、好み、経験を選ぶと、最初の一歩のヒントを表示します。</p>
-    </div>
-    <form class="finder-box reveal" id="finderForm">
-      <fieldset class="q"><legend><span>1</span>走ってみたい地形</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="terrain" value="mountain" checked><span>山道・林道</span></label>
-          <label class="opt"><input type="radio" name="terrain" value="rock"><span>河川敷・ガレ場</span></label>
-          <label class="opt"><input type="radio" name="terrain" value="mud"><span>泥・滑りやすい路面</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q"><legend><span>2</span>走りの好み</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="pref" value="balanced" checked><span>バランス重視</span></label>
-          <label class="opt"><input type="radio" name="pref" value="technical"><span>テクニカルに攻略</span></label>
-          <label class="opt"><input type="radio" name="pref" value="speed"><span>スピード感を楽しむ</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q"><legend><span>3</span>経験</legend>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="exp" value="beginner" checked><span>これから始めたい</span></label>
-          <label class="opt"><input type="radio" name="exp" value="experienced"><span>走行経験あり</span></label>
-        </div>
-      </fieldset>
-      <button class="btn" type="submit">診断する</button>
-      <div class="result" id="finderResult" hidden aria-live="polite">
-        <span class="kicker">あなたの出発点</span>
-        <h3 id="finderTitle"></h3>
-        <p id="finderText"></p>
-        <p class="caveat">※ 診断は体験を楽しむための目安です。実際の車両選び・走行可否・安全性を保証しません。走行場所のルールと指導者の助言を優先してください。</p>
-      </div>
-    </form>
-  </div>
-</section>
 
-<!-- ============ JOIN ============ -->
-<section class="sec join" id="contact">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">入部・見学</span>
-      <h2 class="h2">YOUR NEXT<br>ADVENTURE.</h2>
-      <p class="lede">オフロード経験者も、これから始めたい人も。まずは見学や活動について、気軽に問い合わせてください。</p>
-    </div>
-    <div class="join-grid">
-      <div class="panel reveal">
-        <h3>毎月の部会</h3>
-        <p class="when">毎月第1木曜日<small>18:00〜19:00</small></p>
-        <ul class="rows">
-          <li><b>目的</b><span>部員同士の情報交換</span></li>
-          <li><b>オフロード</b><span>キャンオフの日程・説明を共有し、参加希望者を集計</span></li>
-          <li><b>オンロード</b><span>走行会の日程を共有・調整し、参加希望者を集計</span></li>
-          <li><b>部費</b><span>毎回、部会で支払い</span></li>
-          <li><b>出席</b><span>原則として部員は毎回出席。この時間は空けておいてください。</span></li>
-        </ul>
-      </div>
-      <div class="panel reveal">
-        <h3>千葉工業大学 二輪部</h3>
-        <ul class="rows">
-          <li><b>活動内容</b><span>オフロード走行・サーキット走行・車両整備</span></li>
-          <li><b>フィールド</b><span>山道 / 河川敷 / サーキット</span></li>
-          <li><b>参加・見学</b><span>初心者も歓迎（要相談）</span></li>
-        </ul>
-        <a class="btn" href="https://www.instagram.com/chibatech_citmcc/" target="_blank" rel="noopener noreferrer">Instagramで問い合わせる</a>
-        <a class="ig" href="https://www.instagram.com/chibatech_citmcc/" target="_blank" rel="noopener noreferrer"><span><strong>@chibatech_citmcc</strong><small>活動写真・最新情報はこちら</small></span><span aria-hidden="true">↗</span></a>
-        <p class="small">見学・参加や部会については、公式Instagramから最新の案内をご確認ください。</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="closing">
-  <div class="deco" aria-hidden="true">
-    <span class="shape" style="--x:calc(50% - min(38vw,300px));--y:8%;--s:min(76vw,600px);--c:var(--muted);--o:.22" data-speed=".5"><span class="shape-i"><svg class="spin" data-spin="90000" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 6" vector-effect="non-scaling-stroke"/></svg></span></span>
-    <span class="shape wide-only" style="--x:12%;--y:22%;--s:22px;--o:.7" data-speed="1.4"><span class="shape-i"><svg class="turn" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></span>
-    <span class="shape" style="--x:86%;--y:70%;--s:14px;--o:.85" data-speed="1.8"><span class="shape-i"><span class="dot"></span></span></span>
-    <span class="shape wide-only" style="--x:80%;--y:16%;--s:46px;--c:var(--yellow);--o:.3" data-speed="1"><span class="shape-i"><svg class="spin" data-spin="24000" viewBox="0 0 100 90"><path d="M50 4 96 86H4Z" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span>
-  </div>
   <div class="wrap reveal">
     <h2 class="display">GO BEYOND<br><span class="accent">THE LIMIT.</span></h2>
     <p>泥の先にも、コーナーの先にも。千葉工業大学二輪部で、ふたつの走りを楽しもう。</p>
-    <a class="btn" href="#contact">見学について</a>
+    <a class="btn" href="#guide">見学について</a>
   </div>
 </section>
 </main>
@@ -912,7 +891,7 @@ body.lock{overflow:hidden}
 <footer>
   <div class="wrap foot">
     <nav aria-label="フッター">
-      <a href="#about">二輪部について</a><a href="#field">オフロード</a><a href="#canoff">キャンオフ</a><a href="#onroad">オンロード</a><a href="#gallery">写真</a><a href="#contact">入部・見学</a>
+      <a href="#about">二輪部について</a><a href="#guide">はじめての人へ</a><a href="#field">オフロード</a><a href="#canoff">キャンオフ</a><a href="#onroad">オンロード</a><a href="#gallery">写真</a>
       <a href="https://www.instagram.com/chibatech_citmcc/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </nav>
     <span>© 2026 CIT MOTORCYCLE CLUB</span>
@@ -997,52 +976,6 @@ body.lock{overflow:hidden}
     $$('.reveal').forEach(el => io.observe(el));
   }
 
-  /* ---- field filter ---- */
-  const seg = $('#terrainSeg'), machine = $('#machineFilter'), cards = $$('#cards .card');
-  const count = $('#fieldCount'), chips = $('#activeFilters'), reset = $('#filterReset'), grid = $('#cards');
-  let terrain = 'all';
-  const apply = () => {
-    let shown = 0;
-    const want = cards.map(c => {
-      const ok = (terrain === 'all' || c.dataset.terrain.split(',').includes(terrain)) &&
-                 (machine.value === 'all' || c.dataset.machine.split(',').includes(machine.value));
-      if (ok) shown++;
-      return ok;
-    });
-    // 出ていくカードをフェード → 入れ替え
-    cards.forEach((c, i) => { if (!want[i] && !c.hidden) c.classList.add('leaving'); });
-    setTimeout(() => {
-      cards.forEach((c, i) => {
-        if (want[i]) {
-          const wasHidden = c.hidden; c.hidden = false;
-          if (wasHidden) { c.classList.add('leaving'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('leaving'))); }
-        } else { c.hidden = true; c.classList.remove('leaving'); }
-      });
-      let empty = $('.empty', grid);
-      if (!shown && !empty) {
-        empty = document.createElement('div'); empty.className = 'empty';
-        empty.innerHTML = '<p style="margin:0">この条件に合うフィールドはありません。</p><button type="button" class="btn ghost">条件をリセット</button>';
-        $('button', empty).addEventListener('click', doReset);
-        grid.appendChild(empty);
-      } else if (shown && empty) empty.remove();
-    }, reduce ? 0 : 260);
-    count.textContent = shown + '件のフィールド';
-    chips.innerHTML = '';
-    const labels = [];
-    if (terrain !== 'all') labels.push($(`[data-v="${terrain}"]`, seg).textContent);
-    if (machine.value !== 'all') labels.push(machine.options[machine.selectedIndex].text);
-    labels.forEach(t => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; chips.appendChild(s); });
-    reset.disabled = !labels.length;
-  };
-  const setTerrain = v => {
-    terrain = v;
-    $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    apply();
-  };
-  $$('button', seg).forEach(b => b.addEventListener('click', () => setTerrain(b.dataset.v)));
-  machine.addEventListener('change', apply);
-  const doReset = () => { machine.value = 'all'; setTerrain('all'); };
-  reset.addEventListener('click', doReset);
 
   /* ---- lightbox (shared, with prev/next within a set) ---- */
   const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbPrev = $('#lbPrev'), lbNext = $('#lbNext');
@@ -1154,24 +1087,6 @@ body.lock{overflow:hidden}
   const mosItems = mos.map(b => { const im = $('img', b); return { src: im.getAttribute('src'), alt: im.alt, cap: b.dataset.cap }; });
   mos.forEach((b, i) => b.addEventListener('click', () => openLb(mosItems, i)));
 
-  /* ---- finder ---- */
-  const form = $('#finderForm');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    const t = fd.get('terrain'), p = fd.get('pref'), x = fd.get('exp');
-    const tName = { mountain: '山道・林道', rock: '河川敷・ガレ場', mud: '泥・滑りやすい路面' }[t];
-    const pName = { technical: '路面をよく観察し、ライン選びを楽しむスタイル', speed: '見通しのよい安全な区間でリズムを楽しむスタイル', balanced: '操作と路面状況のバランスを意識するスタイル' }[p];
-    const pTitle = { technical: 'TECHNICAL', speed: 'FLOW & SPEED', balanced: 'BALANCED' }[p];
-    const xText = x === 'beginner'
-      ? 'まずは経験者や指導者と一緒に、基礎練習から始めるのがおすすめです。'
-      : 'これまでの経験を踏まえつつ、路面状況と走行ルールに合わせて段階的に挑戦しましょう。';
-    $('#finderTitle').textContent = tName + ' × ' + pTitle;
-    $('#finderText').textContent = 'おすすめの出発点は「' + tName + '」。' + pName + 'が合いそうです。' + xText + 'マシンの排気量・エンジン形式は、実車と部の運用ルールを確認して選んでください。';
-    const res = $('#finderResult');
-    res.hidden = true; void res.offsetWidth; res.hidden = false; // アニメーションを毎回再生
-    res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
-  });
 })();
 </script>
 </body>

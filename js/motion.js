@@ -99,6 +99,7 @@
    * ================================================================== */
   // 見出しの文字の出方をセクションごとに変える
   const HEAD = {
+    guide:    { from: { y: '115%' },              opt: { from: 'first' } },
     worlds:   { from: { y: '115%' },              opt: { from: 'center' } },
     field:    { from: { y: '115%' },              opt: { from: 'random' } },
     machines: { from: { y: '-115%' },             opt: { from: 'last' } },
@@ -106,8 +107,6 @@
     activity: { from: { y: '115%' },              opt: { from: 'first' } },
     gallery:  { from: { y: '-115%' },             opt: { from: 'center' } },
     onroad:   { from: { x: '-115%' },             step: 120 },
-    finder:   { from: { y: '115%', rotate: -12 }, opt: { from: 'center' } },
-    contact:  { from: { y: '115%' },              opt: { from: 'last' } },
   };
   const ZERO = { y: '0%', x: '0%', rotate: 0 };
   const toZero = from => Object.fromEntries(Object.keys(from).map(k => [k, ZERO[k]]));
@@ -171,6 +170,13 @@
     reveal('.about-body p', { opacity: 0, y: 50 }, { opacity: 1, y: 0 }, { step: 140, trigger: '.about-body' });
     reveal('.fact', { opacity: 0, y: 70, scale: .9 }, { opacity: 1, y: 0, scale: 1 }, { step: 120, trigger: '.facts', ease: 'out(3)' });
 
+    /* はじめての人へ — 要点カードが順に立ち上がり、質問と見学方法が続く */
+    reveal('.key', { opacity: 0, y: 60, scale: .94 }, { opacity: 1, y: 0, scale: 1 }, { step: 120, trigger: '.keys', ease: 'out(3)' });
+    reveal('.faq', { opacity: 0, y: 50 }, { opacity: 1, y: 0 }, { trigger: '.guide-grid' });
+    reveal('.visit', { opacity: 0, y: 50 }, { opacity: 1, y: 0 }, { start: 140, trigger: '.guide-grid' });
+    reveal('.faq details', { opacity: 0, x: -18 }, { opacity: 1, x: 0 }, { step: 60, start: 260, trigger: '.guide-grid' });
+    reveal('.ways li', { opacity: 0, x: -18 }, { opacity: 1, x: 0 }, { step: 80, start: 380, trigger: '.guide-grid' });
+
     /* WORLDS — 左右から入って、写真はスクロールで縮小 */
     const d = compact ? 36 : 100;
     reveal('.world.off', { opacity: 0, x: -d, rotate: -2.5 }, { opacity: 1, x: 0, rotate: 0 }, { duration: 1300 });
@@ -180,7 +186,6 @@
     }));
 
     /* FIELD — カードが手前に倒れ込むように、写真は拡大→縮小 */
-    reveal('.controls', { opacity: 0, y: 30 }, { opacity: 1, y: 0 });
     reveal('#cards .card', { opacity: 0, y: 90, rotateX: 22 }, { opacity: 1, y: 0, rotateX: 0 }, { step: 130, duration: 1300, trigger: '#cards' });
     $$('#cards .card-img img').forEach(img => animate(img, {
       scale: [1.28, 1], ease: 'linear', autoplay: scrub(img.closest('.card')),
@@ -223,15 +228,6 @@
       x: [120 + i * 60, -(220 + i * 140)], ease: 'linear', autoplay: scrub('#onroad', { sync: .15 }),
     }));
 
-    /* FINDER — 質問が順番に、選択肢がポンと出る */
-    reveal('.finder-box', { opacity: 0, y: 60, scale: .97 }, { opacity: 1, y: 0, scale: 1 });
-    reveal('.q', { opacity: 0, x: -30 }, { opacity: 1, x: 0 }, { step: 130, start: 200, trigger: '.finder-box' });
-    reveal('.opt span', { opacity: 0, scale: .75 }, { opacity: 1, scale: 1 }, { step: 35, start: 320, ease: 'outBack(1.5)', duration: 800, trigger: '.finder-box' });
-
-    /* JOIN — パネルが起き上がる */
-    reveal('.join .panel', { opacity: 0, y: 80, rotateX: 16 }, { opacity: 1, y: 0, rotateX: 0 }, { step: 160, duration: 1300, trigger: '.join-grid' });
-    reveal('.join .rows li', { opacity: 0, x: -20 }, { opacity: 1, x: 0 }, { step: 55, start: 420, trigger: '.join-grid' });
-
     /* CLOSING — 文字がランダムに立ち上がる */
     const cw = $('.closing .wrap');
     const cs = headSplits.get($('.closing .display'));
@@ -262,45 +258,31 @@
    * 3. マウス操作に反応する演出（hover できる端末のみ）
    * ================================================================== */
   function pointer(sig) {
-    /* ヒーロー：図形がカーソルと逆方向に奥行きをもって動き、光がカーソルを追う */
-    const glow = $('.hero-glow');
-    const glowA = createAnimatable(glow, { x: 900, y: 900, ease: 'out(3)' });
+    /* ヒーロー：図形がカーソルと逆方向に、奥行きをもって少しだけ動く */
     const shapes = $$('.deco-hero .shape').map(el => ({
       d: +(el.dataset.depth || 1),
       a: createAnimatable(el, { x: 1200, y: 1200, ease: 'out(3)' }),
     }));
-    let glowOn = false;
     window.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse' || scrollY > innerHeight * 1.2) return;
       const cx = e.clientX / innerWidth - .5;
       const cy = e.clientY / innerHeight - .5;
-      shapes.forEach(s => { s.a.x(-cx * 46 * s.d); s.a.y(-cy * 34 * s.d); });
-      const r = glow.parentElement.getBoundingClientRect();
-      glowA.x(e.clientX - r.left);
-      glowA.y(e.clientY - r.top);
-      if (!glowOn) { glowOn = true; animate(glow, { opacity: [0, 1], duration: 900, ease: 'out(2)' }); }
+      shapes.forEach(s => { s.a.x(-cx * 30 * s.d); s.a.y(-cy * 22 * s.d); });
     }, sig);
 
-    /* ボタン：磁石のように寄って拡大、押すと縮む */
-    $$('.btn, .pill, .paddle, .more').forEach(btn => {
-      const pull = btn.classList.contains('more') ? .12 : .28;
-      const grow = btn.classList.contains('more') ? 1.03 : 1.07;
-      const a = createAnimatable(btn, { x: 450, y: 450, scale: 380, ease: 'out(3)' });
+    /* ボタン：ホバーで少し拡大、押すと縮む（色の変化はCSS） */
+    $$('.btn, .pill, .paddle').forEach(btn => {
+      const grow = 1.05;
+      const a = createAnimatable(btn, { scale: 320, ease: 'out(3)' });
       btn.addEventListener('pointerenter', () => { if (!btn.disabled) a.scale(grow); }, sig);
-      btn.addEventListener('pointermove', e => {
-        if (btn.disabled) return;
-        const r = btn.getBoundingClientRect();
-        a.x((e.clientX - (r.left + r.width / 2)) * pull);
-        a.y((e.clientY - (r.top + r.height / 2)) * pull * 1.3);
-      }, sig);
-      btn.addEventListener('pointerleave', () => { a.x(0); a.y(0); a.scale(1); }, sig);
+      btn.addEventListener('pointerleave', () => { a.scale(1); }, sig);
       btn.addEventListener('pointerdown', () => { if (!btn.disabled) a.scale(.93, 120); }, sig);
       btn.addEventListener('pointerup', () => { if (!btn.disabled) a.scale(grow, 450); }, sig);
     });
 
-    /* カード・写真：カーソル方向に3Dで傾く */
-    $$('.card, .world, .machine, .tile, .g-card, .fact, .panel, .canoff-main, .venues, .side-note').forEach(el => {
-      const max = el.matches('.world, .tile, .panel, .canoff-main, .venues') ? 4 : 8;
+    /* 写真のカード：カーソル方向にわずかに傾く */
+    $$('.card, .world, .tile, .g-card').forEach(el => {
+      const max = el.matches('.world, .tile') ? 3 : 5;
       const a = createAnimatable(el, { rotateX: 650, rotateY: 650, ease: 'out(3)' });
       el.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
